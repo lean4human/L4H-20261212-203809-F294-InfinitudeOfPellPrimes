@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Indices range over the nonnegative integers.",
+      "id": "index-domain",
+      "lean_fragment": "def pellNumber : ℕ → ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_0=0,\\qquad P_1=1",
+      "id": "initial-values",
+      "lean_fragment": "| 0 => 0\n  | 1 => 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_{n+2}=2P_{n+1}+P_n\\quad(n\\ge 0).",
+      "id": "recurrence",
+      "lean_fragment": "| n + 2 => 2 * pellNumber (n + 1) + pellNumber n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_n$ denote the $n$th Pell number. Are there infinitely many prime values among the $P_n$?",
+      "id": "prime-value",
+      "lean_fragment": "{p : ℕ | Nat.Prime p ∧ ∃ n : ℕ, pellNumber n = p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $P_n$ 为第 $n$ 个 Pell 数。这个数列中是否有无穷多个素数？",
+      "id": "infinitude",
+      "lean_fragment": "Set.Infinite {p : ℕ | Nat.Prime p ∧ ∃ n : ℕ, pellNumber n = p}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7ef9a04ca3901587c9dea1055021b4fd1dd49d55",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives the initial values and recurrence of the Pell sequence and states the conjecture as the infinitude of a set of prime values.",
+      "credit": "Kai (Steve) Fan and Paul Pollack state the conjecture in their preprint on quadratic orders. The Formal Conjectures authors record an equivalent formulation by indices. The On-Line Encyclopedia of Integer Sequences records examples of prime values and lists indices of prime or probable-prime terms.",
+      "motivation": "Prime terms occur in the Pell sequence, and the conjecture asks whether they keep occurring arbitrarily far along it.",
+      "statement": "Let $P_n$ denote the $n$th Pell number. Are there infinitely many prime values among the $P_n$?",
+      "title": "Infinitude of Pell primes"
+    },
+    "zh": {
+      "contribution": "Lean 目标给出 Pell 数列的初值和递推关系，并用素数值集合的无穷性陈述这一猜想。",
+      "credit": "Kai (Steve) Fan 和 Paul Pollack 在研究二次阶的预印本中陈述了这一猜想。Formal Conjectures 的作者给出了按下标表述的等价命题。整数数列在线百科记录了素数值的例子，以及素数项和可能素数项的下标。",
+      "motivation": "Pell 数列的前几项里已有素数。这一猜想问的是，给定任意下标后，数列中是否还会出现素数。",
+      "statement": "设 $P_n$ 为第 $n$ 个 Pell 数。这个数列中是否有无穷多个素数？",
+      "title": "Pell 素数的无穷性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-203809-F294-InfinitudeOfPellPrimes",
+  "review_scope": {
+    "boundary_cases": "The terms at indices zero and one are zero and one and fail the primality test. The terms at indices two and three are the primes two and five. At index seven the term is the square of thirteen.",
+    "correspondence": {
+      "conclusion": "The frozen proposition asserts that the set of natural prime values attained by the Pell sequence is infinite.",
+      "correspondence": "Positive terms after index zero and the recurrence give strict increase. The map from indices of prime terms to their values is therefore a bijection. This identifies the frozen value set with the index subtype in Formal Conjectures.",
+      "definitions": "The paper defines the Pell value as half the radical coefficient of twice the corresponding power of one plus the square root of two. This is the coefficient of the square root of two in the power itself. Its initial coefficients are zero and one, and the square of the base equals twice the base plus one.",
+      "hypotheses": "The Pell-prime sentence is unconditional. The quadratic field in the paper identifies this particular sequence. The frozen target fixes it by its initial values and recurrence.",
+      "reviewer": "site-review-b_FktOLeNeokGMZ8ICVbietwGqU49wgCopZLPZOjPqg",
+      "scope": "Taking norms of the powers gives a Pell-type equation with right-hand side alternating between one and minus one. Those powers give infinitely many solutions of each sign. The prime-value question adds primality of the radical coefficient. The adjacent conjecture concerns large inert prime factors. A prime index is a necessary filter. At the prime index seven the Pell value is 169, the square of thirteen.",
+      "source_statement": "Fan and Pollack explicitly conjecture infinitely many Pell numbers that are themselves prime on page 17 of arXiv version one. The last paragraph of the remark containing equation (17) gives this conjecture and reports finite examples."
+    },
+    "dependencies": "The frozen file imports Mathlib for natural primes and set infinitude and defines the sequence locally. The paper and the pinned Formal Conjectures statement supply mathematical correspondence. The OEIS and MathWorld entries supply examples and terminology.",
+    "domains": "The sequence maps natural-number indices, including zero, to natural-number values. The prime predicate is applied to a value. Its index is an existential witness.",
+    "nonvacuity": "Two and five are distinct members of the value set. The recurrence gives infinitely many Pell numbers, and the conjecture further requires infinitely many of those values to be prime.",
+    "preparer": "site-publication-7ef9a04ca3901587c9dea1055021b4fd1dd49d55",
+    "reviewer": "site-review-b_FktOLeNeokGMZ8ICVbietwGqU49wgCopZLPZOjPqg",
+    "source_sha256": "466b1096595c4707baa17b9ce507a9ce586df8d413716d6e67962efe9e44d1ea",
+    "target_digest": "68734039cbe2211be8e49b9986ab8929856e20e8138a8862b9a2c603456953ce"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kai (Steve) Fan",
+      "Paul Pollack"
+    ],
+    "locator": "Extremal elasticity of quadratic orders, arXiv:2503.07801v1, Section 6.2, final paragraph of the remark following equation (17), preprint p. 17.",
+    "path": "README.md",
+    "prior_credit": "Fan and Pollack state the conjecture and give a finite list of prime terms. OEIS A086383 and A096650 catalogue values and indices. Formal Conjectures records an equivalent Lean statement about indices.",
+    "revision": "7ef9a04ca3901587c9dea1055021b4fd1dd49d55",
+    "sha256": "466b1096595c4707baa17b9ce507a9ce586df8d413716d6e67962efe9e44d1ea"
+  },
+  "source_digest": "466b1096595c4707baa17b9ce507a9ce586df8d413716d6e67962efe9e44d1ea",
+  "sources": {
+    "README.md": {
+      "sha256": "466b1096595c4707baa17b9ce507a9ce586df8d413716d6e67962efe9e44d1ea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef pellNumber : ℕ → ℕ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => 2 * pellNumber (n + 1) + pellNumber n\n\ndef wishpool_target_prop : Prop :=\n  Set.Infinite {p : ℕ | Nat.Prime p ∧ ∃ n : ℕ, pellNumber n = p}\n",
+    "state": "preparing",
+    "target_digest": "68734039cbe2211be8e49b9986ab8929856e20e8138a8862b9a2c603456953ce"
+  },
+  "target_id": "proposition"
+}
