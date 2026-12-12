@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-203809-F294-InfinitudeOfPellPrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_n$ denote the $n$th Pell number. Are there infinitely many prime values among the $P_n$?",
+          "title": "Infinitude of Pell primes",
+          "value": "A proof or disproof would settle whether this classical recurrence takes prime values infinitely often."
+        },
+        "zh": {
+          "statement": "设 $P_n$ 为第 $n$ 个 Pell 数。这个数列中是否有无穷多个素数？",
+          "title": "Pell 素数的无穷性",
+          "value": "证明或否证该命题将回答这一经典递推数列是否取到无穷多个素数值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kai (Steve) Fan",
+          "Paul Pollack"
+        ],
+        "locator": "Extremal elasticity of quadratic orders, arXiv:2503.07801v1, Section 6.2, final paragraph of the remark following equation (17), preprint p. 17.",
+        "path": "README.md",
+        "prior_credit": "Fan and Pollack state the conjecture and give a finite list of prime terms. OEIS A086383 and A096650 catalogue values and indices. Formal Conjectures records an equivalent Lean statement about indices.",
+        "revision": "72128f25373706050c199bca666f99b169d20bbe",
+        "sha256": "b58316cb481e017ffbea2f6989b7f2c67bfdc728d311c41aa7bdba0419c073b8"
+      },
+      "state": "preparing",
+      "target_digest": "68734039cbe2211be8e49b9986ab8929856e20e8138a8862b9a2c603456953ce"
+    }
+  }
 }
