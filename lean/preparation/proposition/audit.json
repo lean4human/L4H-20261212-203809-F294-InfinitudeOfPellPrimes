@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is included. Negative indices lie outside the stated domain.",
+      "clause": "index-domain",
+      "conclusion": "Every nonnegative position has a Pell value.",
+      "definitions": "The first natural-number type in the function signature is the index type. The second is the value type.",
+      "dependencies": "The Lean signature uses the standard natural-number type.",
+      "hypotheses": "The paper starts its power expansion at exponent zero. The Lean signature imposes no restriction on the index beyond membership in the naturals.",
+      "nonvacuity": "The domain includes all initial indices and extends without bound.",
+      "quantifiers": "The sequence accepts every natural-number index. The prime-value test may use any such index as its witness.",
+      "scope_and_credit": "Fan and Pollack explicitly use exponents beginning at zero. The pinned Formal Conjectures declaration also uses natural-number indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one are the initial values. Both are excluded from the prime value set.",
+      "clause": "initial-values",
+      "conclusion": "The coefficients of the square root of two in those two powers give the frozen initial values.",
+      "definitions": "The function assigns zero at index zero and one at index one.",
+      "dependencies": "The initial branches use natural-number literals. The source correspondence follows by reading the two coefficients.",
+      "hypotheses": "The zeroth power equals one. The first power equals one plus the square root of two.",
+      "nonvacuity": "These two values determine the remaining terms together with the recurrence.",
+      "quantifiers": "The first two branches fix the values at indices zero and one.",
+      "scope_and_credit": "The coefficients come from Fan and Pollack's power expansion. The same initial values appear in the pinned Formal Conjectures definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The recurrence at offset zero computes the value two at index two. The next step gives five at index three.",
+      "clause": "recurrence",
+      "conclusion": "The frozen recurrence agrees with the source power coefficients at every remaining index.",
+      "definitions": "The recursive branch doubles the preceding Pell value and adds the value two positions earlier.",
+      "dependencies": "The branch uses natural-number addition and multiplication. The same recurrence is visible in the pinned upstream definition.",
+      "hypotheses": "The square of one plus the square root of two equals twice that base plus one. Multiplying this identity by any nonnegative power transports it to the corresponding coefficients.",
+      "nonvacuity": "Both recursive calls refer to earlier indices, and the two initial branches supply their starting values.",
+      "quantifiers": "The recursive branch applies at every index at least two. Its parameter ranges over all natural numbers.",
+      "scope_and_credit": "The recurrence describes the radical coefficients of the powers in Fan and Pollack. The norm of each power is one or minus one according to the parity of its exponent. Each parity gives infinitely many Pell-type solutions. The prime-value condition separately restricts the radical coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The values two and five qualify. Index seven is prime but gives 169, the square of thirteen.",
+      "clause": "prime-value",
+      "conclusion": "The predicate selects exactly the Pell numbers that are themselves prime.",
+      "definitions": "The set predicate applies natural-number primality to the candidate value and uses equality to express its occurrence in the sequence.",
+      "dependencies": "Mathlib supplies natural-number primality. The membership witness uses only the local Pell function and equality.",
+      "hypotheses": "A member must be both prime and attained. The predicate imposes no inertness, parity, or size condition.",
+      "nonvacuity": "Index two witnesses membership of two and index three witnesses membership of five.",
+      "quantifiers": "For each candidate natural number, membership requires an index whose Pell value equals that number.",
+      "scope_and_credit": "OEIS A086383 lists values. OEIS A096650 lists their indices and includes probable-prime cases. MathWorld and Schiffman's proceedings paper distinguish the necessary prime-index condition from primality of the value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two indices contribute no prime values. Any finite list of qualifying indices yields only finitely many qualifying values.",
+      "clause": "infinitude",
+      "conclusion": "Infinitude is preserved in both directions by the bijection between the indices of prime terms and the prime value set.",
+      "definitions": "The set contains a value once even if there are several witnesses. For this recurrence, strict increase gives each value a unique index.",
+      "dependencies": "Mathlib supplies set infinitude. The comparison with the upstream index subtype uses injectivity derived from the recurrence.",
+      "hypotheses": "The first step increases from zero to one. Every later step increases because the preceding term is positive and the earlier term is nonnegative.",
+      "nonvacuity": "The value set contains concrete prime members. The question asks whether such values occur beyond every value bound.",
+      "quantifiers": "Set infinitude ranges over distinct prime Pell values. Each value has its own existential index witness.",
+      "scope_and_credit": "The unbounded claim is Fan and Pollack's conjecture. Their nearby equation (17) concerns large inert prime factors. The Formal Conjectures authors record an equivalent open statement. Computational lists provide finite examples.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "afcce45078f9fbef08c5a5f09df63969805913de45efb177d5f3f33285a727f8",
+  "repository": "lean4human/L4H-20261212-203809-F294-InfinitudeOfPellPrimes",
+  "reviewer_operation": "site-review-b_FktOLeNeokGMZ8ICVbietwGqU49wgCopZLPZOjPqg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Fan and Pollack state the whole conjecture in the final paragraph of the remark containing equation (17). This is section 6.2 on printed page 17 of arXiv:2503.07801v1. The text says that there are infinitely many Pell numbers that are themselves prime. It identifies each Pell number as half the coefficient of the square root of two in twice the corresponding power of one plus the square root of two. The two initial powers give coefficients zero and one. The square of the base equals twice the base plus one, so those coefficients satisfy the frozen recurrence. The prime value set covers the entire conjecture without a bound on the index or an inertness condition. The fixed upstream declaration uses indices whose values are prime. The recurrence gives positive terms from index one and makes each subsequent term strictly larger. Thus each prime value corresponds to a unique prime-producing index. The paper reports a finite list for indices below one thousand. The historical OEIS A096650 comment labels entries above index 523 as probable primes. The preprint leaves the infinitude conjecture open. Its date identifies the cited source version. The earliest proposal date is unverified.",
+  "source_digest": "466b1096595c4707baa17b9ce507a9ce586df8d413716d6e67962efe9e44d1ea",
+  "target_id": "proposition"
+}
