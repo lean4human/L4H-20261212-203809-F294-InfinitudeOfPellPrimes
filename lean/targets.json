@@ -32,8 +32,8 @@
         "locator": "Extremal elasticity of quadratic orders, arXiv:2503.07801v1, Section 6.2, final paragraph of the remark following equation (17), preprint p. 17.",
         "path": "README.md",
         "prior_credit": "Fan and Pollack state the conjecture and give a finite list of prime terms. OEIS A086383 and A096650 catalogue values and indices. Formal Conjectures records an equivalent Lean statement about indices.",
-        "revision": "72128f25373706050c199bca666f99b169d20bbe",
-        "sha256": "b58316cb481e017ffbea2f6989b7f2c67bfdc728d311c41aa7bdba0419c073b8"
+        "revision": "7ef9a04ca3901587c9dea1055021b4fd1dd49d55",
+        "sha256": "466b1096595c4707baa17b9ce507a9ce586df8d413716d6e67962efe9e44d1ea"
       },
       "state": "preparing",
       "target_digest": "68734039cbe2211be8e49b9986ab8929856e20e8138a8862b9a2c603456953ce"
